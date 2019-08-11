@@ -11,21 +11,32 @@ SkinnerTrax allows tracking the positions of fruit flies (_Drosophila_) in real-
 ## Features
 
 The good
-* SkinnerTrax was written in pure Python to make the code more accessible.
-* care was taken to make SkinnerTrax fast
+* SkinnerTrax was written in pure Python, making the code relatively accessible.
+* SkinnerTrax is fast
+  * this was achieved by the use of native libraries ([OpenCV](https://opencv.org/), etc.) and careful coding; SkinnerTrax's speed should be about the same as that of well-written native (e.g., C++) code.
   * this allows a large number of flies to be handled on a single machine (**high throughput**).  E.g., one of our tracking machines uses 24 cameras tracking 2 flies at 320x240 pixels per camera and another machine uses 4 cameras tracking 20 flies at 1280x720 pixels per camera.
-  * this also makes the tracker more likely to actually achieve **real-time** response on "regular" (non-real-time) machines.  E.g., we run it on Ubuntu machines, and checked that...
-  * compared to [Ctrax](http://ctrax.sourceforge.net/) 0.5.6, a popular Python-based non-real-time tracker, SkinnerTrax was about 8x faster on one of our sample videos.  (SkinnerTrax can also be used on prerecorded videos.)
+  * this also makes the tracker more likely to **actually** achieve **real-time** response on "regular" (non-real-time) machines.  E.g., we run it on Ubuntu machines, and checked that...
+  * compared to [Ctrax](http://ctrax.sourceforge.net/) 0.5.6, a popular _non_-real-time tracker that is also Python-based, SkinnerTrax was about 8x faster on one of our sample videos.  (SkinnerTrax can also be used on prerecorded videos.)
 * SkinnerTrax has several features to make handling many cameras easier
-  * continue
+  * the positions of the arenas (and to a lesser extent their sizes) vary by camera; instead of hard-coding this, SkinnerTrax uses template matching to determine arena positions and sizes.
+  * SkinnerTrax allows adjustment of settings by camera (e.g., exposure, focus, zoom level, etc.), storing the settings, and automatically uses the saved settings upon startup.  Due to the large number of cameras we have in the lab, we used relatively inexpensive USB webcams (Microsoft LifeCam).  The code for settings adjustment should work or be close to working for any [UVC](https://en.wikipedia.org/wiki/USB_video_device_class)-compatible webcam (most are), but addresses a few issues that may be LifeCam specific.
 * SkinnerTrax offers low-latency communication with the LED controller and the LED controller can be shared among several cameras
   * continue
 * SkinnerTrax is multithreaded, which makes coding stimulation rules relatively easy
   * continue
+* SkinnerTrax stores multiple files for each run (experiment)
+  * video (.avi): not strictly required for a real-time tracker, but nice to have a "full record" of the experiment.  Newer versions of OpenCV support H.264 (which is a great codec and our default); previously, we used MJPEG.
+  * trajectories (.trx)
+  * "meta"data (.data): includes info on the stimulation rule, the frame numbers of when the LEDs were turned on and off, etc.
+  * heatmaps (.png)
 * real-time heatmaps
 
+The neutral
+* SkinnerTrax was not designed to track multiple flies per arena.  In fact, to reduce spurious detections (due to noise, reflections, etc.), it picks only **one fly per arena**.
+* We have never tried to use SkinnerTrax for animals other than flies, but see no reason why it should not work well for other animals.  Even though the name "fly" is used in the code, the code is not fly specific. 
+
 The bad
-* our focus was primarily on fast, correct, highly reliable, and feature-rich code (and doing experiments), but not on making SkinnerTrax easily usable without any coding skills
-  * e.g., the stimulation rule is directly coded in Python, so adjustments require code change.  (We typically save the real-time tracker code with the experiment to have a record what code ran the experiment.)
-  * similarly, while we have used the template matching code for 4 different chamber types, it may requires changes for a new chamber type.
-* also, most of SkinnerTrax's features are accessible via command-line option only; the main purpose of the (minimal) GUI is to look at the ongoing experiment.
+* our focus was primarily on fast, correct, highly reliable, and feature-rich code (and doing experiments), but not on making SkinnerTrax easily usable without any **coding skills**
+  * the stimulation rules are directly coded in Python, so adjustments require code changes.  (We typically save the real-time tracker code with the experiment files to have a record what code ran the experiment.)  SkinnerTrax has several stimulation rules included.
+  * while we have used the template matching code (see above) for 4 different chamber (arena) types, it may require changes for a new chamber type.
+* most of SkinnerTrax's features are accessible via command-line option only; the main purpose of the (minimal) GUI is to look at the ongoing experiment, including heatmaps.
