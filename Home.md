@@ -14,16 +14,17 @@ The good
 * SkinnerTrax was written in pure Python, making the code relatively accessible.
 * SkinnerTrax is fast
   * this was achieved by the use of native libraries ([OpenCV](https://opencv.org/), etc.) and careful coding; SkinnerTrax's speed should be about the same as that of well-written native (e.g., C++) code.
-  * this allows a large number of flies to be handled on a single machine (**high throughput**).  E.g., one of our tracking machines uses 24 cameras tracking 2 flies at 320x240 pixels per camera and another machine uses 4 cameras tracking 20 flies at 1280x720 pixels per camera.
+  * this allows a large number of flies to be handled on a single machine (**high throughput**).  E.g., one of our tracking machines uses 24 cameras tracking 2 flies per camera at 7.5 fps and 320x240 pixels and another machine uses 4 cameras tracking 20 flies per camera at 7.5 fps and 1280x720 pixels.  The load on our i7 machines during such experiments is typically quite low when writing MJPEG-encoded videos (as record), but the machines become more highly loaded when using the better-compressing H.264.  So the throughput numbers given here could be easily increased by using MJPEG or skipping video records.
   * this also makes the tracker more likely to **actually** achieve **real-time** response on "regular" (non-real-time) machines.  E.g., we run it on Ubuntu machines, and checked that...
-  * compared to [Ctrax](http://ctrax.sourceforge.net/) 0.5.6, a popular _non_-real-time tracker that is also Python based, SkinnerTrax was about 8x faster on one of our sample videos.  (SkinnerTrax can also be used on prerecorded videos.)
+  * compared to [Ctrax](http://ctrax.sourceforge.net/) 0.5.6, a popular _non_-real-time tracker that is also Python- and OpenCV-based, SkinnerTrax was about 8x faster on one of our sample videos.  (SkinnerTrax can also be used on prerecorded videos.)
 * SkinnerTrax has several features to make handling many cameras easier
   * the positions of our arenas (and to a lesser extent their sizes) varied by camera; instead of hard-coding this, SkinnerTrax uses template matching to determine arena positions and sizes.
   * SkinnerTrax allows adjustment of settings by camera (e.g., exposure, focus, zoom level, etc.), storing the settings, and automatically uses the saved settings upon startup.  Due to the large number of cameras we have in the lab, we used relatively inexpensive USB webcams (Microsoft LifeCam).  The code for settings adjustment should work or be close to working for any [UVC](https://en.wikipedia.org/wiki/USB_video_device_class)-compatible webcam (most are), but addresses a few issues that may be LifeCam specific.
 * SkinnerTrax offers low-latency communication with the LED controller and the LED controller can be shared among several cameras
   * continue
 * SkinnerTrax is multithreaded, which makes coding stimulation rules relatively easy
-  * continue
+  * while multithreaded programming is hard in general, this complexity is mostly hidden for the developer of SkinnerTrax stimulation rules.  Furthermore, compared to other languages, multithreaded programming is relatively easy in Python.
+  * each fly has its own thread, which makes writing a rule that, say, turns the fly's LEDs on after the fly performed a certain action and then turns the LEDs off 250 ms later relatively easy.  We estimate that writing such rules without threads would result in much-harder-to-understand stimulation rule code.
 * SkinnerTrax stores multiple files for each run (experiment)
   * video (.avi): not strictly required for a real-time tracker, but nice to have a "full record" of the experiment.  Newer versions of OpenCV support H.264 (which is a great codec and our default); previously, we used MJPEG.
   * trajectories (.trx)
