@@ -1,4 +1,4 @@
-:exclamation: We are currently working on these page.
+:exclamation: We are currently working on these pages.
 
 # SkinnerTrax
 
