@@ -32,7 +32,15 @@ Our LED controller is Arduino- or Teensy-based and connected to the tracking mac
 
 ## Arduino code
 
-The [Arduino](../blob/master/Arduino) directory has the Arduino/Teensy code for three generations of our hardware
+The [Arduino directory](../blob/master/Arduino) has the Arduino/Teensy code for three generations of our LED controller hardware:
 * RtTrx
+  * 4 independent channels
+  * Arduino Uno performing PWM, CAT4104 chips as current controllers
 * RtTrx59711
+  * 24 independent channels
+  * Arduino Uno, 2 TLC59711 chips for PWM and as current controllers
 * Disco
+  * 80 independent channels
+  * Teensy 3.2, 8 TLC59711 chips for PWM and as current controllers, custom PCB
+
+Note that we wrote our own [TLC59711 library](https://github.com/ulrichstern/Tlc59711/wiki) to improve on an existing Arduino library.  Some more details on the hardware are in [SkinnerTrax: high-throughput behavior-dependent optogenetic stimulation of _Drosophila_](https://www.biorxiv.org/content/10.1101/080614v1); the Disco board will be described in a journal version of this paper.
