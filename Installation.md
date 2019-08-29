@@ -29,3 +29,10 @@ Here our notes from a recent install on an Ubuntu 18.04 machine:
 ## Configuration
 
 Our LED controller is Arduino- or Teensy-based and connected to the tracking machine via USB, and the communication between the two is via "Serial over USB" (note the [pySerial](https://pythonhosted.org/pyserial/) install above).  To give the user account running rt-trx.py access to the serial port, we followed [SO](https://askubuntu.com/a/58122/388964).
+
+## Arduino code
+
+The [Arduino](../blob/master/Arduino) directory has the Arduino/Teensy code for three generations of our hardware
+* RtTrx
+* RtTrx59711
+* Disco
