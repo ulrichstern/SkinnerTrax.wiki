@@ -36,10 +36,10 @@ The [Arduino directory](../blob/master/Arduino) has the Arduino/Teensy code for 
 * [RtTrx](../blob/master/Arduino/RtTrx/RtTrx.ino)
   * 4 independent channels
   * Arduino Uno performing PWM, CAT4104 chips as current controllers
-* RtTrx59711
+* [RtTrx59711](../blob/master/Arduino/RtTrx59711/RtTrx59711.ino)
   * 24 independent channels
   * Arduino Uno, 2 TLC59711 chips for PWM and as current controllers
-* Disco
+* [Disco](../blob/master/Arduino/Disco/Disco.ino)
   * 80 independent channels
   * Teensy 3.2, 8 TLC59711 chips for PWM and as current controllers, custom PCB
 
