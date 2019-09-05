@@ -32,7 +32,7 @@ Our LED controller is Arduino- or Teensy-based and connected to the tracking mac
 
 ## Arduino code
 
-The [Arduino directory](../blob/master/Arduino) has the Arduino/Teensy code for three generations of our LED controller hardware:
+The [Arduino directory](../blob/master/Arduino) has the Arduino/Teensy code for three generations of our **LED controller hardware**:
 * [RtTrx](../blob/master/Arduino/RtTrx/RtTrx.ino)
   * 4 independent channels
   * Arduino Uno performing PWM, CAT4104 chips as current controllers
