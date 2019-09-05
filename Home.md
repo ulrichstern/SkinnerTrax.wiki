@@ -8,9 +8,13 @@ High-throughput behavior-dependent optogenetic stimulation of _Drosophila_.
 
 SkinnerTrax allows tracking the positions of fruit flies (_Drosophila_) in real-time and then illuminate the flies depending on their positions and actions.  Flies can be genetically manipulated so that such illumination is, e.g., a strong reward for them.  Hence SkinnerTrax can automatically perform reinforcement learning experiments (it is named after [B. F. Skinner](https://en.wikipedia.org/wiki/B._F._Skinner)), see our paper [Learning a Spatial Task by Trial and Error in _Drosophila_](https://doi.org/10.1016/j.cub.2019.06.045).  For more engineering details on SkinnerTrax, see [SkinnerTrax: high-throughput behavior-dependent optogenetic stimulation of _Drosophila_](https://www.biorxiv.org/content/10.1101/080614v1).
 
+Below a sample screenshot of SkinnerTrax in action training 20 flies, which get rewarded when they enter the circles.  The right half of the image shows heatmaps, which are calculated in real-time and show the positional preferences of the flies.
+
+[[img/screenshot.png]]
+
 ## Features
 
-The good
+### The good
 * SkinnerTrax was written in pure Python, making the code relatively accessible.
 * SkinnerTrax is fast
   * this was achieved by the use of native libraries ([OpenCV](https://opencv.org/), etc.) and careful coding; SkinnerTrax's speed should be about the same as that of well-written native (e.g., C++) code.
@@ -30,19 +34,22 @@ The good
   * while multithreaded programming is hard in general, this complexity is almost fully hidden for the developer of SkinnerTrax stimulation rules.  Furthermore, compared to other languages, multithreaded programming is relatively easy in Python.
   * each fly has its own thread, which makes writing a rule that, say, turns the fly's LEDs on after the fly performed a certain action and then turns the LEDs off 250 ms later relatively easy.  We estimate that writing such rules without threads would result in much-harder-to-understand stimulation rule code.
   * for example, this [code](../blob/v1.0.2/rt-trx/rt-trx.py#L1302) handles the stimulation rule for fly `f` for "area protocols," where the fly is rewarded with an `onT`-second pulse when it enters a certain area.  The code is quite flexible, however, and can also deliver rewards at a certain _rate_ while the fly is in the area; the required change is as simple as specifying a non-None `offT`.
-* SkinnerTrax stores multiple files for each run (experiment)
+* SkinnerTrax writes multiple files for each run (experiment)
   * video (.avi): not strictly required for a real-time tracker, but nice to have a "full record" of the experiment.  Newer versions of OpenCV support H.264 (which is a great codec and our default); previously, we used MJPEG.
   * trajectories (.trx)
   * "meta"data (.data): includes info on the stimulation rule, the frame numbers of when the LEDs were turned on and off, etc.
   * heatmaps (.png)
-* real-time heatmaps
+* SkinnerTrax includes real-time heatmaps
+  * see the screenshot above for an example.
+  * while a "proper" analysis of experiments is done via running analyze.py (see [[Usage]]) on the files written by SkinnerTrax, real-time heatmaps are quite useful to get some early results while the experiment is running.
+  * the overhead for real-time heatmap calculation and display was minimized ([code](../blob/v1.0.2/rt-trx/rt-trx.py#L571)).
 
-The neutral
+### The neutral
 * SkinnerTrax was not designed to track multiple flies per arena.  In fact, to reduce spurious detections (due to noise, reflections, etc.), it picks only **one fly per arena**.
 * We have never tried to use SkinnerTrax for animals other than flies, but see no reason why it should not work well for other animals.  Even though the name "fly" is used in the code, the code is not fly specific. 
 
-The bad
+## The bad
 * our focus was primarily on fast, correct, highly reliable, and feature-rich code (and doing experiments), but not on making SkinnerTrax easily usable without any **Python coding skills**
   * the stimulation rules are directly coded in Python, so adjustments require code changes.  (We typically save the real-time tracker code with the experiment files to have a record what code ran the experiment.)  SkinnerTrax has several stimulation rules included.
   * while we have used the template matching code (see above) for 4 different chamber (arena) types, it may require changes for a new chamber type.
-* most of SkinnerTrax's features are accessible via command-line option only; the main purpose of the (minimal) GUI is to look at the ongoing experiment, including heatmaps.
+* most of SkinnerTrax's features are accessible via command-line option only; the main purpose of the (minimal) GUI is to look at the ongoing experiment, including heatmaps.  See [[Usage]] for how to run SkinnerTrax.
