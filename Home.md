@@ -42,7 +42,7 @@ The neutral
 * We have never tried to use SkinnerTrax for animals other than flies, but see no reason why it should not work well for other animals.  Even though the name "fly" is used in the code, the code is not fly specific. 
 
 The bad
-* our focus was primarily on fast, correct, highly reliable, and feature-rich code (and doing experiments), but not on making SkinnerTrax easily usable without any **coding skills**
+* our focus was primarily on fast, correct, highly reliable, and feature-rich code (and doing experiments), but not on making SkinnerTrax easily usable without any **Python coding skills**
   * the stimulation rules are directly coded in Python, so adjustments require code changes.  (We typically save the real-time tracker code with the experiment files to have a record what code ran the experiment.)  SkinnerTrax has several stimulation rules included.
   * while we have used the template matching code (see above) for 4 different chamber (arena) types, it may require changes for a new chamber type.
 * most of SkinnerTrax's features are accessible via command-line option only; the main purpose of the (minimal) GUI is to look at the ongoing experiment, including heatmaps.
