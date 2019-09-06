@@ -42,9 +42,9 @@ Below a sample screenshot of SkinnerTrax in action training 20 flies, which get 
 * SkinnerTrax includes real-time heatmaps
   * see the screenshot above for an example.
   * while a "proper" analysis of experiments is done via running analyze.py (see [[Usage]]) on the files written by SkinnerTrax, real-time heatmaps are quite useful to get some early results while the experiment is running.
-  * the overhead for real-time heatmap calculation and display was minimized ([code](../blob/v1.0.2/rt-trx/rt-trx.py#L571)).
+  * the overhead for real-time heatmap calculation was minimized ([code](../blob/v1.0.2/rt-trx/rt-trx.py#L571)).
 * SkinnerTrax writes detailed experimental records comprising multiple files
-  * video (.avi): not strictly required for a real-time tracker, but nice to have a "full record" of the experiment.  Newer versions of OpenCV support H.264 (which is a great codec and our default); previously, we used MJPEG.
+  * video (.avi): not strictly required for a real-time tracker, but nice to have a full record of the experiment.  Newer versions of OpenCV support H.264 (which is a great codec and our default); previously, we used MJPEG.
   * trajectories (.trx)
   * "meta"data (.data): includes info on the stimulation rule, the frame numbers of when the LEDs were turned on and off, etc.
   * heatmaps (.png)
