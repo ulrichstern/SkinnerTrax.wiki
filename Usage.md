@@ -40,4 +40,10 @@ The "GUI" is minimal and only supports these keyboard commands:
 
 ## analyze.py
 
-Like rt-trx.py, run analyze.py with `-h` to get a list of all command-line options.  analyze.py requires a subdirectory "imgs", where it stores various plots it generates.  (The code should probably create this directory if it does not exist, but this never became high enough priority.)  Here an example...
+Like rt-trx.py, run analyze.py with `-h` to get a list of all command-line options.  analyze.py requires a subdirectory "imgs", where it stores various plots it generates.  (The code should probably create this directory if it does not exist, but this never became high enough priority.)
+
+Here an example of how we used analyze.py to generate Figure 4F of our [Learning a Spatial Task by Trial and Error in _Drosophila_](https://doi.org/10.1016/j.cub.2019.06.045) paper:
+
+```
+python analyze.py -v '/media/Synology3/Uli/2019-01-09/c5[1-4]_*,/media/Synology3/Uli/2019-01-08/c6[1-4]_*,/media/Synology3/Uli/2019-01-1[02]/c6[1-4]_*,/media/Synology3/Uli/2019-01-1[14]/c5[1-4]_*|/media/Synology3/Uli/2019-01-09/c6[1-4]_*,/media/Synology3/Uli/2019-01-08/c5[1-4]_*,/media/Synology3/Uli/2019-01-1[02]/c5[1-4]_*,/media/Synology3/Uli/2019-01-1[14]/c6[1-4]_*' --gl '0273>CsC, 13F02>ACR1|0273>CsC'
+``` 
