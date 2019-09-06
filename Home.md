@@ -1,5 +1,3 @@
-:exclamation: We are currently working on these pages.
-
 # SkinnerTrax
 
 High-throughput behavior-dependent optogenetic stimulation of _Drosophila_.
