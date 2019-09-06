@@ -2,6 +2,10 @@
 
 ## [rt-trx.py](../blob/master/rt-trx/rt-trx.py) (SkinnerTrax)
 
+### Setting up a new camera for tracking
+
+:exclamation: This section will be added soon.
+
 ### Starting the tracker via the command-line
 
 rt-trx.py can run in three different modes, depending on command-line options (use `-h` to see all):
@@ -38,7 +42,7 @@ The "GUI" is minimal and only supports these keyboard commands:
 * **q** (quit): quits the real-time tracker prematurely.  The tracker quits by itself when the experiment is done.
 * **e** (exposure): change exposure.  After pressing 'e', the current exposure value is displayed for some time, and during that time one can change it with '+' and '-'.  For the keyboard commands to change other camera settings, see the [code](../blob/v1.0.2/rt-trx/rt-trx.py#L1614).  (The camera settings are saved in file __cameraControls when the tracker quits and restored from this file when it starts, so the camera settings typically need to be modified only when a new camera is set up for tracking.)
 
-## analyze.py
+## [analyze.py](../blob/master/rt-trx/analyze.py)
 
 Like rt-trx.py, run analyze.py with `-h` to get a list of all command-line options.  analyze.py requires a subdirectory "imgs", where it stores various plots it generates.  (The code should probably create this directory if it does not exist, but this never became high enough priority.)
 
