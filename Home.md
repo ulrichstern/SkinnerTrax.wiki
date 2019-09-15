@@ -49,7 +49,7 @@ Below a sample screenshot of SkinnerTrax in action training 20 flies, which get 
 
 ### The neutral
 * SkinnerTrax was not designed to track multiple flies per arena.  In fact, to reduce spurious detections (due to noise, reflections, etc.), it picks only **one fly per arena**.
-* We have never tried to use SkinnerTrax for animals other than flies, but see no reason why it should not work well for other animals.  Even though the name "fly" is used in the code, the code is not fly specific.
+* we have never tried to use SkinnerTrax for animals other than flies, but see no reason why it should not work well for other animals.  Even though the name "fly" is used in the code, the code is not fly specific.
 
 ### The bad
 * our focus was primarily on fast, correct, highly reliable, and feature-rich code (and doing experiments), but not on making SkinnerTrax easily usable without any **Python coding skills**
