@@ -2,11 +2,11 @@
 
 High-throughput behavior-dependent optogenetic stimulation of _Drosophila_.
 
-## Background
+## Summary
 
-SkinnerTrax allows tracking the positions of fruit flies (_Drosophila_) in real-time and then illuminate the flies depending on their positions and actions.  Flies can be genetically manipulated so that such illumination is, e.g., a strong reward for them.  Hence SkinnerTrax can automatically perform reinforcement learning experiments (it is named after [B. F. Skinner](https://en.wikipedia.org/wiki/B._F._Skinner)), see our paper [Learning a Spatial Task by Trial and Error in _Drosophila_](https://doi.org/10.1016/j.cub.2019.06.045).  For more engineering details on SkinnerTrax, see [SkinnerTrax: high-throughput behavior-dependent optogenetic stimulation of _Drosophila_](https://www.biorxiv.org/content/10.1101/080614v1).
+SkinnerTrax tracks the positions of fruit flies (_Drosophila_) in real-time and uses the tracking information to illuminate the flies depending on their positions and actions.  Flies can be genetically manipulated so that illumination is, e.g., a strong reward for them.  Hence SkinnerTrax can automatically perform reinforcement learning experiments (it is named after [B. F. Skinner](https://en.wikipedia.org/wiki/B._F._Skinner)), see our paper [Learning a Spatial Task by Trial and Error in _Drosophila_](https://doi.org/10.1016/j.cub.2019.06.045).  For more engineering details on SkinnerTrax, see [SkinnerTrax: high-throughput behavior-dependent optogenetic stimulation of _Drosophila_](https://www.biorxiv.org/content/10.1101/080614v1).
 
-Below a sample screenshot of SkinnerTrax in action training 20 flies, which get rewarded when they enter the circles.  The right half of the image shows heatmaps, which are calculated in real-time and show the positional preferences of the flies.
+Below a sample screenshot of SkinnerTrax in action training 20 flies, which get rewarded with 250 ms of illumination when they _enter_ the circles.  The right half of the image shows heatmaps, which are calculated in real-time and show the positional preferences of the flies.  The illumination is visible for the arena in the second column of the third row, where the fly had just entered the circle.
 
 [[img/screenshot.png]]
 
