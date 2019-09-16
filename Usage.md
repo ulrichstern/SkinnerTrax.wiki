@@ -2,7 +2,21 @@
 
 ### Setting up a new camera for tracking
 
-:exclamation: This section will be added soon.
+For a new camera, we first run the tracker giving the new camera's **device number** (e.g., "0" for /dev/video0):
+
+```
+python rt-trx.py -v 0 --shw
+```
+
+(On a Linux machine, the cameras can be listed with `v4l2-ctl --list-devices`; as mentioned on the [[Installation page|Installation]], Linux is the only supported platform for SkinnerTrax.)
+
+Linux assigns device numbers dynamically starting with 0, so they are not reliable for identifying cameras.  To reliably identify cameras, SkinnerTrax instead uses the USB port the camera is plugged into and expects the user to assign a **camera number** for the port/camera.  This is done by simply pressing 'n', see [[GUI keyboard commands|Usage#gui-keyboard-commands]] below.  After assigning a camera number, we quit the tracker and restart it giving the camera number (e.g., "c1" for camera 1):
+
+```
+python rt-trx.py -v c1 --shw
+```
+
+We then adjust the camera settings such as exposure, etc., again see [[GUI keyboard commands|Usage#gui-keyboard-commands]] below.  The camera settings for each camera with camera number are saved in file __cameraControls when the tracker quits and restored from this file when it starts, so the camera settings typically need to be modified only when a new camera is initially set up for tracking.  While the background (tracking is based on [background subtraction](https://en.wikipedia.org/wiki/Foreground_detection#Background_subtraction)) is calculated in real-time and will (slowly) adjust to settings changes, quitting and restarting the tracker (which immediately adjusts the background) is typical during settings adjustment.  We assume that the reader already has some experience with non-real-time tracking (e.g., [Ctrax](http://ctrax.sourceforge.net/)) and do not describe what constitutes good lighting conditions and settings for tracking.
 
 ### Starting the tracker via the command-line
 
@@ -38,7 +52,8 @@ In case more than one LED controller hardware is attached to the machine, one ca
 The "GUI" is minimal and only supports these keyboard commands:
 * **m** (mode): toggles the right half of the screen between background image, 5-min running heatmaps, and heatmaps for the current training session.
 * **q** (quit): quits the real-time tracker prematurely.  The tracker quits by itself when the experiment is done.
-* **e** (exposure): change exposure.  After pressing 'e', the current exposure value is displayed for some time, and during that time one can change it with '+' and '-'.  For the keyboard commands to change other camera settings, see the [code](../blob/v1.0.2/rt-trx/rt-trx.py#L1614).  (The camera settings are saved in file __cameraControls when the tracker quits and restored from this file when it starts, so the camera settings typically need to be modified only when a new camera is set up for tracking.)
+* **e** (exposure): change exposure.  After pressing 'e', the current exposure value is displayed for some time, and during that time one can change it with '+' and '-'.  For the keyboard commands to change other camera settings, see the [code](../blob/v1.0.2/rt-trx/rt-trx.py#L1614).
+* **n** (camera number): change camera number.  After pressing 'n', the current camera number is displayed for some time, and during that time one can change it with '+' and '-'.
 
 ## [analyze.py](../blob/master/rt-trx/analyze.py)
 
