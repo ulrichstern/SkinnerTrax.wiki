@@ -1,5 +1,3 @@
-# Installation
-
 SkinnerTrax was developed and is used on **Ubuntu** machines, and Linux is the only supported platform.  While SkinnerTrax is written in Python and hence pretty OS independent, the **real-time tracker** (rt-trx.py) -- the main part of SkinnerTrax -- currently uses Video4Linux (specifically [v4l2-ctl](http://manpages.ubuntu.com/manpages/bionic/man1/v4l2-ctl.1.html)) to control camera settings via UVC.  The **analysis code** (analyze.py) should work more easily on other operating systems, but Ubuntu was the main development platform for it, too.
 
 The code was developed under **Python 2**.  We plan to update it to Python 3 before the support for Python 2 ends.
