@@ -1,5 +1,3 @@
-# Usage
-
 ## [rt-trx.py](../blob/master/rt-trx/rt-trx.py) (SkinnerTrax)
 
 ### Setting up a new camera for tracking
@@ -21,7 +19,7 @@ python rt-trx.py -v c1 --shw --htl --th 35 --xo 20 -w
 
 E.g., `--htl` specifies that our high-throughput chambers are used, which are shown in the screenshot on the [[Home page|Home]].  `-w` specifies that data files are written; otherwise, no record is kept of the experiment.
 
-As discussed on the [[Home page|Home]], one also needs to start a process for the LED controller TCP server.  On the same tracking machine, we did this with
+As discussed on the [[Features page|Features]], one also needs to start a process for the LED controller TCP server.  On the same tracking machine, we did this with
 
 ```
 python rt-trx.py -s
