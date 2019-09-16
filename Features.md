@@ -44,9 +44,9 @@ Here we give details for the features summarized on the [[Home page|Home]].
 
 ### The bad
 * SkinnerTrax is not really usable without any Python coding skills
-  * our focus was on fast, correct, highly reliable, and feature-rich code (and doing experiments), but not on usability without coding skills.
-  * the stimulation rules are directly coded in Python, so adjustments require code changes.  (We typically save the real-time tracker code with the experiment files to have a record what code ran the experiment.)
+  * our focus was on fast, correct, highly reliable, and feature-rich code (and doing experiments), but not on SkinnerTrax usability without coding skills.
+  * the stimulation rules are directly coded in Python (see above), so adjustments require code changes.  (We typically save the real-time tracker code with the experiment files to have a record what code ran the experiment.)
   * while we have used the template matching code (see above) for 4 different chamber (arena) types, it requires changes for a new chamber type.
 * most of SkinnerTrax's features are accessible via command-line option only
   * the main purpose of the (minimal) GUI is to look at the ongoing experiment, including heatmaps.
-  * see [[Usage]] for how to run SkinnerTrax.
+  * see the [[Usage page|Usage]] for how to run SkinnerTrax.
