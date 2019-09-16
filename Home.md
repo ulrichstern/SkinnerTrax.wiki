@@ -10,9 +10,7 @@ Below a sample screenshot of SkinnerTrax in action training 20 flies, which get 
 
 [[img/screenshot.png]]
 
-## Summary of the Features
-
-Details for each of the following features are given on the [[Features page|Features]].
+## Summary of the [[Features]]
 
 ### The good
 * SkinnerTrax was written in pure Python, making the code relatively accessible
@@ -31,3 +29,5 @@ Details for each of the following features are given on the [[Features page|Feat
 ### The bad
 * SkinnerTrax is not really usable without any Python coding skills
 * most of SkinnerTrax's features are accessible via command-line option only
+
+See the [[Features page|Features]] for much more details on the features.
