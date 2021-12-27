@@ -41,4 +41,4 @@ The [Arduino directory](../blob/master/Arduino) has the Arduino/Teensy code for 
   * 80 independent channels
   * Teensy 3.2, 8 TLC59711 chips for PWM and as current controllers, custom PCB
 
-Note that we wrote our own [TLC59711 library](https://github.com/ulrichstern/Tlc59711/wiki) to improve on an existing Arduino library.  Some more details on the hardware are in [SkinnerTrax: high-throughput behavior-dependent optogenetic stimulation of _Drosophila_](https://www.biorxiv.org/content/10.1101/080614v1); the Disco board will be described in a journal version of this paper.
+Note that we wrote our own [TLC59711 library](https://github.com/ulrichstern/Tlc59711/wiki) to improve on an existing Arduino library.  Details on the 24-channel hardware are in [SkinnerTrax: high-throughput behavior-dependent optogenetic stimulation of _Drosophila_](https://www.biorxiv.org/content/10.1101/080614v1), and details on the Disco board are on the [[Hardware page|Hardware]].
