@@ -4,8 +4,7 @@ We have used SkinnerTrax with different chamber and LED controller designs.  Her
 
 We had our chambers made by Duke's Physics Shop based on hand-drawn sketches specifying the design.  The shop uses [Mastercam](https://www.mastercam.com/), and the [chambers directory](../blob/master/chambers/Mastercam) contains the shop's Mastercam files for the chambers and the chamber stand.  The chamber stand also holds the LED controller board and cameras.
 
-<img src="img/SkinnerSys.jpg" width="400"/>
-<!--- [[img/SkinnerSys.jpg]] -->
+<img src="img/SkinnerSys.jpg" width="450"/>
 
 ## [LED controller boards](../blob/master/boards/Disco)
 
